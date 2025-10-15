@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Sortable Table Example</title>
+  <style>
+    table {
+      width: 70%;
+      border-collapse: collapse;
+      margin: 20px auto;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    th, td {
+      border: 1px solid #ccc;
+      padding: 8px 12px;
+      text-align: left;
+    }
+    th {
+      background-color: #eee;
+      cursor: pointer;
+      user-select: none;
+    }
+    tr:nth-child(even) {
+      background-color: #f9f9f9;
+    }
+    tr:hover {
+      background-color: #d3e0ea;
+    }
+  </style>
+</head>
+<body>
+
+<h2 style="text-align:center;">Employee Table</h2>
+
+<table id="myTable">
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Department</th>
+      <th>Salary</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>John</td><td>Sales</td><td>50000</td></tr>
+    <tr><td>Jane</td><td>HR</td><td>60000</td></tr>
+    <tr><td>Mike</td><td>Engineering</td><td>75000</td></tr>
+    <tr><td>Sara</td><td>Marketing</td><td>55000</td></tr>
+  </tbody>
+</table>
+
+<script>
+  // Get the table element
+  const table = document.getElementById('myTable');
+  const headers = table.querySelectorAll('th');
+  let sortOrder = {};
+
+  headers.forEach((header, index) => {
+    sortOrder[index] = 'asc'; // default to ascending
+
+    header.addEventListener('click', () => {
+      const rows = Array.from(table.tBodies[0].rows);
+
+      rows.sort((rowA, rowB) => {
+        let cellA = rowA.cells[index].innerText;
+        let cellB = rowB.cells[index].innerText;
+
+        // Check if column is Salary (numeric)
+        if (index === 2) {
+          cellA = Number(cellA);
+          cellB = Number(cellB);
+        } else {
+          cellA = cellA.toLowerCase();
+          cellB = cellB.toLowerCase();
+        }
+
+        if (cellA < cellB) {
+          return sortOrder[index] === 'asc' ? -1 : 1;
+        }
+        if (cellA > cellB) {
+          return sortOrder[index] === 'asc' ? 1 : -1;
+        }
+        return 0;
+      });
+
+      // Flip sort order for next click
+      sortOrder[index] = sortOrder[index] === 'asc' ? 'desc' : 'asc';
+
+      // Re-append rows in sorted order
+      rows.forEach(row => table.tBodies[0].appendChild(row));
+    });
+  });
+</script>
+
+</body>
+</html>
